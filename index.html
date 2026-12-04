@@ -1973,6 +1973,7 @@ function dealCard(b){
     `<li data-more="${i >= 3 ? '1' : '0'}"${i >= 3 ? ' hidden' : ''}><span class="bn">${s.n}</span><span class="bh">${s.hours}</span>`
     + `<a class="brmap" href="${s.naver || s.kakao}" target="_blank" rel="noopener" aria-label="${s.n} 네이버지도로 보기">지도</a></li>`).join('');
   const multi = b.stores.length > 1;
+  const more = b.stores.length > 3;
   const nvAll = 'https://map.naver.com/p/search/' + encodeURIComponent(b.name + ' 보령');
   const evs = b.events.length
     ? `<ul class="evlist">${b.events.map((e, i) => `<li${i === 0 ? ' class="top"' : ''}>
@@ -1997,7 +1998,7 @@ function dealCard(b){
       <div class="brhead"><b>보령 ${b.stores.length}곳</b>
         ${dist !== null ? `<span class="brnear"><span class="distb${dist <= 500 ? ' near' : ''}">${fmtDist(dist)}</span></span>` : ''}</div>
       <ul class="brlist">${rows}</ul>
-      ${multi ? `<button class="brmore" type="button">나머지 ${b.stores.length - 3}곳 보기</button>` : ''}
+      ${more ? `<button class="brmore" type="button">나머지 ${b.stores.length - 3}곳 보기</button>` : ''}
       <p class="braddr">${st.n} · ${st.addr}${st.tel ? ' · ' + st.tel : ''}</p>
     </div>
     <div class="acts">${tel}
