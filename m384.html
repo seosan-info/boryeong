@@ -10,10 +10,11 @@
 </style>
 </head>
 <body>
-<iframe id="f" src="./index.html?notrack=1"></iframe>
+<iframe id="f"></iframe>
 <pre id="out">running</pre>
 <script>
 const f = document.getElementById('f');
+f.src = './index.html?notrack=1&h=' + Date.now();
 const out = document.getElementById('out');
 const errs = [];
 function run() {
@@ -73,6 +74,12 @@ function run() {
     });
   }
   res.wide = wide.slice(0, 30);
+  const li = d.querySelector('.brlist li'); const bh = d.querySelector('.brlist .bh'); const card = d.querySelector('.dcard');
+  const cs = el => el ? { ws: getComputedStyle(el).whiteSpace, fw: getComputedStyle(el).flexWrap, flex: getComputedStyle(el).flex,
+                          w: Math.round(el.getBoundingClientRect().width), right: Math.round(el.getBoundingClientRect().right) } : null;
+  res.diag = { hasFix: [...d.styleSheets].some(ss => { try { return [...ss.cssRules].some(r => String(r.cssText).includes('지점명')); } catch(e){ return false; } }),
+               li: cs(li), bh: cs(bh), card: cs(card), brwrap: cs(d.querySelector('.brwrap')), brlist: cs(d.querySelector('.brlist')),
+               cardParent: cs(card && card.parentElement) };
   out.textContent = JSON.stringify(res, null, 1);
 }
 f.addEventListener('load', () => {
