@@ -25,12 +25,15 @@ function run() {
   res.tabCount = tabs.length;
   res.tabs = tabs.map(b => (b.querySelector('.lg') || {}).textContent + ':' + ((b.querySelector('.num') || {}).textContent || ''));
   const rows = [];
-  tabs.forEach(b => {
-    b.click();
+  const n = tabs.length;
+  for (let i = 0; i < n; i++) {
+    const btn = d.querySelectorAll('#tabs .tab')[i];   /* 클릭하면 탭 바가 다시 그려지므로 매번 새로 찾는다 */
+    const name = (btn.querySelector('.lg') || {}).textContent;
+    btn.click();
     const list = d.getElementById('list');
     const cnt = d.getElementById('count');
     rows.push({
-      tab: (b.querySelector('.lg') || {}).textContent,
+      tab: name,
       count: (cnt && cnt.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40),
       cards: list ? list.querySelectorAll('article.card').length : -1,
       groups: list ? list.querySelectorAll('h2.grp').length : -1,
@@ -38,7 +41,7 @@ function run() {
       overflow: de.scrollWidth - de.clientWidth,
       bodyScroll: d.body.scrollWidth
     });
-  });
+  }
   res.desktop.tabs = rows;
   // 384px: iframe 폭이 384이므로 이 시점의 뷰포트도 384
   res.mobile = {
