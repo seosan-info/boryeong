@@ -56,6 +56,23 @@ function run() {
     fitHasCenter: d.body.innerHTML.includes('보령국민체육센터'),
     dealHasParis: d.body.innerHTML.includes('파리바게뜨')
   };
+  /* 넘침 원인 진단: 각 탭에서 뷰포트보다 오른쪽으로 나간 요소 */
+  const wide = [];
+  for (let i = 0; i < n; i++) {
+    d.querySelectorAll('#tabs .tab')[i].click();
+    const name = (d.querySelectorAll('#tabs .tab')[i].querySelector('.lg') || {}).textContent;
+    const cw = de.clientWidth;
+    if (de.scrollWidth <= cw) continue;
+    d.querySelectorAll('*').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.width > 0 && r.right > cw + 0.5) {
+        wide.push({ tab: name, tag: el.tagName, cls: el.className && String(el.className).slice(0, 40),
+          right: Math.round(r.right), width: Math.round(r.width),
+          txt: (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 40) });
+      }
+    });
+  }
+  res.wide = wide.slice(0, 30);
   out.textContent = JSON.stringify(res, null, 1);
 }
 f.addEventListener('load', () => {
