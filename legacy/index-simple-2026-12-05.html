@@ -1821,7 +1821,7 @@ function busInter(){
         <div class="tc-h"><span class="tbadge ap">기차</span><b class="tc-d">${esc(train.station || '대천역')}</b></div>
         <p class="tc-m">${esc(train.trains || '')} · ${esc(train.count || '')}<br>${esc(train.first_last || '')}</p>
         <p class="tc-note">${esc(train.ktx || '')}</p>
-        <div class="acts"><a class="btn" href="https://map.naver.com/p/search/${encodeURIComponent('대천역')}" target="_blank" rel="noopener">${svg('pin')}지도</a><a class="btn" href="https://www.letskorail.com/" target="_blank" rel="noopener">코레일</a></div>
+        <div class="acts"><a class="btn" href="https://map.naver.com/p/search/${encodeURIComponent('대천역')}" target="_blank" rel="noopener">${svg('pin')}지도</a><a class="btn" href="https://www.korail.com/ticket/main" target="_blank" rel="noopener">코레일</a></div>
       </article>
     </div>
     <h2 class="grp" style="--tint:#e8f1f6;--c:#2f6b8f"><span class="gi">${svg('bus')}</span>대천항 여객선 시간표<span class="gn">${(ferry.routes || []).length}항로</span><span class="rule"></span></h2>
