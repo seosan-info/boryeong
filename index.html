@@ -1743,7 +1743,7 @@ footer .fupd{margin:0 0 7px;font-size:11.3px;line-height:1.5;color:var(--muted2)
     <p class="fupd">최종 업데이트 2026. 12. 15.</p>
     <span class="fl"><span class="fdot"></span>보령 생활정보 · 네이버지도·카카오맵 교차확인</span>
     <span class="fright"><a class="frep-btn" href="https://docs.google.com/forms/d/e/1FAIpQLSefxkluYM6Zz8fv6xk2s-F1BMDFyric_NjiFbKfHNaK-ny4jw/viewform?usp=pp_url&entry.1841348271=%EB%B3%B4%EB%A0%B9" target="_blank" rel="noopener" aria-label="정보 수정 제보 (새 탭, 구글 폼)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.4h16"/><path d="M14.2 4.4a2.4 2.4 0 0 1 3.4 3.4L8.4 17H5v-3.4Z"/></svg>정보 수정 제보</a><span class="ftxt">지도 링크는 카카오맵·네이버지도로 연결됩니다 · <a href="#top" id="totop">맨 위로</a></span></span>
-    <p class="fguide"><a href="./guide/">전체 목록 보기 →</a></p>
+    <p class="fguide"><a href="./guide/">전체 목록 보기 →</a> · <a href="./guide/sports/">운동·체육 정보 보기 →</a></p>
     <p class="fguide flegal"><a href="https://today-local.com/about/">사이트 소개</a> · <a href="https://today-local.com/privacy/">개인정보처리방침</a> · <a href="https://today-local.com/terms/">이용약관</a></p>
     <p class="fnote">상단 할인정보 링크는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
     <p class="fnote" style="margin-top:4px">데이터 출처: 건강보험심사평가원 · 국토교통부(TAGO)</p>
@@ -1999,6 +1999,7 @@ const DEAL_CAT = {
 };
 
 const ICONS = {
+  waste:'<path d="M4.6 7h14.8"/><path d="M9.6 7V4.6h4.8V7"/><path d="M6.4 7l1 12.4a1.6 1.6 0 0 0 1.6 1.5h6a1.6 1.6 0 0 0 1.6-1.5L17.6 7"/><path d="M10 11v5.6"/><path d="M14 11v5.6"/>',
   all:'<rect x="3.2" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="2.2"/><rect x="3.2" y="13.6" width="7.2" height="7.2" rx="2.2"/><rect x="13.6" y="13.6" width="7.2" height="7.2" rx="2.2"/>',
   korean:'<path d="M4 11.2h16a8 8 0 0 1-8 7.6 8 8 0 0 1-8-7.6Z"/><path d="M2.8 11.2h18.4"/><path d="M9.2 7.6c0-1.1.9-1.6.9-2.6"/><path d="M13.4 7.6c0-1.1.9-1.6.9-2.6"/>',
   western:'<path d="M7.2 3.4v6.2a2.4 2.4 0 0 0 4.8 0V3.4"/><path d="M9.6 9.6v11"/><path d="M17.4 3.2c-1.5 1.4-2.2 3.4-2.2 5.4 0 1.4.9 2.4 2.2 2.4v9.6"/>',
@@ -2045,9 +2046,7 @@ const TIERS = [
           ['일반의원','일반의원'],['치과','치과'],['한의원·한방','한의원·한방'],['안과·기타 전문과','안과·기타'],['종합병원·응급','종합병원·응급'],['약국','약국']] },
   { id:'mart',    label:'마트·편의',    sm:'마트·편의',   icon:'mart', cat:'mart',
     subs:[['대형마트·슈퍼','대형마트·슈퍼'],['동네마트·식자재','동네마트·식자재'],['편의점','편의점'],['생활·편의','생활·편의']] },
-  { id:'fitness', label:'운동·체육',    sm:'운동·체육',   icon:'fitness', cat:'fit',
-    subs:[['공공체육·수영','공공체육·수영'],['헬스·PT','헬스·PT'],['요가·필라테스','요가·필라테스'],
-          ['골프','골프'],['태권도·무예','태권도·무예']] },
+  { id:'waste',   label:'쓰레기·폐기물', sm:'쓰레기·폐기물', icon:'waste', cat:'waste', subs:[] },
   { id:'park',    label:'놀이터·키즈',  sm:'놀이터·키즈', icon:'park', cat:'park',
     subs:[['근린공원·놀이터','근린공원·놀이터'],['키즈카페','키즈카페']] },
   { id:'kids',    label:'나들이',       sm:'나들이', icon:'kids', cat:'kids',
@@ -2103,7 +2102,8 @@ const BLOCKS = {
   kids:['1h','2h','3h'],
   events:[],
   deal:[],
-  bus:[]
+  bus:[],
+  waste:[]
 };
 
 const isKid = o => o.cat === 'kids';
@@ -2312,6 +2312,7 @@ function inSub(o, tier, sub){
 }
 function tierCount(tier){
   if (tier === 'bus') return null;
+  if (tier === 'waste') return null;
   if (tier === 'fav') return favTotal();
   if (tier === 'hotdeal') return null;   /* 실시간 데이터 — 개수는 탭 안에서 센다 */
   if (tier === 'events') return EVENTS.length;
@@ -2370,7 +2371,7 @@ function renderTabs(){
   el.tabs.innerHTML = TIERS.map(t => {
     const on = state.tier === t.id;
     return `<button class="tab${t.hot ? ' tab-hot' : ''}" type="button" role="tab" data-tier="${t.id}" aria-selected="${on}" tabindex="${on ? 0 : -1}">`
-      + `${svg(t.icon,'ic')}<span class="lg">${t.label}</span><span class="sm">${t.sm}</span>`
+      + `<span class="lg">${t.label}</span><span class="sm">${t.sm}</span>`
       + (tierCount(t.id) === null ? '' : `<span class="num">${tierCount(t.id)}</span>`) + `</button>`;
   }).join('');
   syncFavStar();
@@ -2400,7 +2401,7 @@ function syncFavStar(){
 
 function renderSubs(){
   const t = TIER_MAP[state.tier];
-  if (state.tier === 'fav' || state.tier === 'hotdeal'){ el.subs.classList.remove('on'); el.subs.innerHTML = ''; return; }
+  if (state.tier === 'fav' || state.tier === 'hotdeal' || state.tier === 'waste'){ el.subs.classList.remove('on'); el.subs.innerHTML = ''; return; }
   if (state.tier === 'deal'){
     el.subs.classList.add('on');
     const chips = (t.subs || []).filter(([id]) => id === 'all' || id === 'live' || dealSubCount(id) > 0);
@@ -3047,12 +3048,50 @@ if (geobtn) geobtn.addEventListener('click', () => {
 });
 
 
+
+/* ── 🗑️ 쓰레기·폐기물 탭 — 지자체 공식 페이지 확인분만 수록 (2027-01-02) ── */
+const WASTE_INFO = {"city": "보령시", "title": "보령시 쓰레기 배출 한눈에", "intro": "보령시청 생활쓰레기 배출요령 기준 · 공동주택은 자체 지정일에 배출합니다.", "cards": [{"tag": "생활폐기물", "title": "종량제봉투·특수마대", "when": "매일 저녁 8시 ~ 다음 날 새벽 4시", "bullets": ["소각 가능 쓰레기: 종량제봉투 / 유리조각·사기그릇 등 소각 불가능 쓰레기: 종량제특수마대(농협·축협 등 판매)", "수거 시간: 다음 날 새벽 6시 ~ 오후 3시", "수거업체 휴무: 동지역 설날·추석·근로자의 날 / 읍·면지역은 공휴일·일요일 포함(지역별·노선별 3일 이내 순회)", "보조배터리는 폐건전지 수거함에 배출"]}, {"tag": "음식물류", "title": "음식물 전용봉투·칩", "when": "월~금요일(공동주택 제외) · 저녁 8시 ~ 새벽 4시", "bullets": ["일반주택·공동주택: 규격봉투 판매소에서 음식물 전용봉투 구입 → 담아서 집 근처 지정 전용 수거용기에 배출", "일반 소규모 점포: 전용 배출용기 구입 → 수거대행업체에서 칩 부착함 부착 → 가득 차면 칩을 부착해 배출", "동지역 수거업체 휴무: 설날·추석·근로자의 날·일요일"], "note": "음식물 수거용기·칩 문의: 동부환경산업 041-935-3973"}, {"tag": "재활용품", "title": "품목별 분리배출", "when": "동네별 수거일 확인", "bullets": ["품목별로 분리해 각 마을 지정 집하장에 배출", "행정안전부 생활쓰레기 배출정보 표준데이터(2026-05-20 기준)에는 재활용품도 월~토 20:00~04:00로 등록되어 있습니다.", "동네별 실제 수거 요일은 자원순환과(041-930-3692) 또는 동 행정복지센터에 확인하세요."]}, {"tag": "폐가전", "title": "무상 방문 수거", "when": "대형가전 1개 이상 또는 소형가전 5개 이상", "bullets": ["E순환거버넌스 누리집 또는 1599-0903으로 신청", "소형가전은 공동수거함(하이마트 앞)에 배출"]}], "bulk": {"tag": "대형폐기물", "title": "신고·배출 방법", "when": "스티커 부착 또는 ‘여기로’ 앱·누리집 온라인 간편배출", "steps": ["대형폐기물신고필증 스티커를 구입해 부착하거나, 온라인 간편배출 서비스 ‘여기로’ 앱·누리집으로 신청합니다.", "여기로에서 품목을 검색해 선택하고 수수료를 결제하면 문자로 배출번호가 통보됩니다.", "배출번호를 폐기물에 기록해 생활폐기물 배출장소에 내놓으면 수거업체가 확인 후 수거합니다."], "note": "품목별 수수료는 보령시청 ‘쓰레기 봉투 및 대형폐기물 스티커 가격’ 페이지 또는 여기로 신청 화면에서 확인하세요.", "links": [{"label": "여기로 온라인 간편배출", "url": "https://www.yeogiro24.co.kr/web/index.html"}, {"label": "보령시청 생활쓰레기 배출요령", "url": "https://www.brcn.go.kr/kor/sub05_07_02_01.do"}, {"label": "보령시청 봉투·스티커 가격", "url": "https://www.brcn.go.kr/kor/sub05_07_02_05.do"}, {"label": "폐가전 무상방문수거", "url": "https://15990903.or.kr/"}]}, "contacts": [{"name": "자원순환과", "note": "배출·대형폐기물", "tel": "041-930-3692"}, {"name": "동부환경산업", "note": "음식물 수거용기·칩", "tel": "041-935-3973"}, {"name": "불법투기 신고", "note": "", "tel": "041-930-3676"}, {"name": "불법투기 신고", "note": "", "tel": "041-930-3691"}, {"name": "e-순환거버넌스", "note": "폐가전", "tel": "1599-0903"}, {"name": "보령시 콜센터", "note": "", "tel": "041-930-3114"}], "sources": [{"label": "보령시청 생활쓰레기 배출요령", "url": "https://www.brcn.go.kr/kor/sub05_07_02_01.do"}, {"label": "보령시청 봉투·대형폐기물 스티커 가격", "url": "https://www.brcn.go.kr/kor/sub05_07_02_05.do"}, {"label": "여기로 온라인 간편배출", "url": "https://www.yeogiro24.co.kr/web/index.html"}], "unknown": "동네·권역별 수거일과 배출장소, 세부 수수료는 지자체 공식 페이지에서 확인하세요."};
+function wstTel(t){ return String(t || '').replace(/[^0-9+]/g, ''); }
+function renderWaste(){
+  const w = WASTE_INFO;
+  const cards = w.cards.map(c =>
+    `<section class="wst-card">`
+    + `<h3 class="wst-sec-t"><span class="wst-tag">${c.tag}</span>${c.title}</h3>`
+    + (c.when ? `<p class="wst-when">${c.when}</p>` : '')
+    + `<ul class="wst-list">${c.bullets.map(b => `<li>${b}</li>`).join('')}</ul>`
+    + (c.note ? `<p class="wst-note">${c.note}</p>` : '')
+    + `</section>`).join('');
+  const b = w.bulk;
+  const bulk = `<section class="wst-card">`
+    + `<h3 class="wst-sec-t"><span class="wst-tag">${b.tag}</span>${b.title}</h3>`
+    + (b.when ? `<p class="wst-when">${b.when}</p>` : '')
+    + `<ol class="wst-steps">${b.steps.map(s => `<li>${s}</li>`).join('')}</ol>`
+    + (b.note ? `<p class="wst-note">${b.note}</p>` : '')
+    + `<div class="wst-links">${b.links.map(l => `<a class="wst-link ext" href="${l.url}" target="_blank" rel="noopener noreferrer">${l.label}</a>`).join('')}</div>`
+    + `</section>`;
+  const contacts = `<section class="wst-card">`
+    + `<h3 class="wst-sec-t">문의처</h3>`
+    + `<ul class="wst-contact">${w.contacts.map(c => `<li><b>${c.name}</b>${c.note ? ' · ' + c.note : ''}${c.tel ? ` <a href="tel:${wstTel(c.tel)}">${c.tel}</a>` : ''}</li>`).join('')}</ul>`
+    + `</section>`;
+  const src = `<div class="wst-src">`
+    + `<p><b>출처</b> · ${w.sources.map(s => `<a href="${s.url}" target="_blank" rel="noopener noreferrer">${s.label}</a>`).join(' · ')} · 확인일 2027-01-02</p>`
+    + `<p>${w.unknown}</p>`
+    + `<p><a class="wst-sports" href="./guide/sports/">운동·체육 정보 보기 →</a></p>`
+    + `</div>`;
+  el.list.innerHTML = `<div class="wst">`
+    + `<div class="wst-head"><h2>${w.title}</h2><p>${w.intro}</p></div>`
+    + `<div class="wst-grid">${cards}</div>`
+    + bulk + contacts + src + `</div>`;
+  el.count.innerHTML = `<span class="where">쓰레기·폐기물</span> <b>${w.city}</b> 공식 안내`;
+}
+
 function render(){
   if (state.tier === 'fav') renderFav();
   else if (state.tier === 'hotdeal') renderHotdeal();
   else if (state.tier === 'bus') renderBus();
   else if (state.tier === 'events') renderEvents();
   else if (state.tier === 'deal') renderDeals();
+  else if (state.tier === 'waste') renderWaste();
   else renderPlaces();
   markDistances();
 }
@@ -3092,12 +3131,13 @@ function selectTier(id){
   const gr = document.querySelector('.georow');
   /* 내 위치 버튼은 히어로에 늘 보이게 둔다 (2026-12-15) */
   const ar = document.getElementById('arearow');
-  if (ar) ar.style.display = (id === 'bus' || id === 'events' || id === 'fav' || id === 'deal' || id === 'kids') ? 'none' : '';
+  if (ar) ar.style.display = (id === 'bus' || id === 'events' || id === 'fav' || id === 'deal' || id === 'kids' || id === 'waste') ? 'none' : '';
   if (geoState.on && (id === 'bus' || id === 'events' || id === 'fav')) geoMsg('', false);
-  if (id === 'bus' || id === 'fav'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
-  el.searchbox.style.display = (id === 'bus' || id === 'hotdeal') ? 'none' : '';
-  if (el.searchrow) el.searchrow.classList.toggle('solo', id === 'bus' || id === 'hotdeal');
+  if (id === 'bus' || id === 'fav' || id === 'waste'){ state.q = ''; el.q.value = ''; el.searchbox.classList.remove('has-q'); }
+  el.searchbox.style.display = (id === 'bus' || id === 'hotdeal' || id === 'waste') ? 'none' : '';
+  if (el.searchrow) el.searchrow.classList.toggle('solo', id === 'bus' || id === 'hotdeal' || id === 'waste');
   renderAll();
+  try{ const tbs = el.tabs; if (tbs && tbs.scrollWidth > tbs.clientWidth + 2){ const act = tbs.querySelector('.tab[aria-selected="true"]'); if (act) tbs.scrollLeft = Math.max(0, act.offsetLeft - 14); } }catch(e){}
   scrollListTop();
 }
 
@@ -7024,6 +7064,57 @@ main{padding-top:9px;padding-bottom:30px}
 .top3head .t3em{display:inline-flex;align-items:center;color:#8a5f0c}
 .evfire svg{width:11px;height:11px;flex:0 0 auto}
 .subrow button .lbl .cic{width:10px;height:10px;margin-right:4px;vertical-align:-1px;color:#1a8a4f}
+
+/* ── 🗑️ 쓰레기·폐기물 탭 (2027-01-02) ─────────────────────────── */
+.tab.tab-hot[aria-selected="true"]{background:#c02a0b;border-color:#c02a0b;color:#fff}
+.wst{display:flex;flex-direction:column;gap:10px;padding-bottom:8px}
+.wst-head{padding:1px 2px 0}
+.wst-head h2{margin:0 0 4px;font-size:17px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.35}
+.wst-head p{margin:0;font-size:12.4px;line-height:1.55;color:var(--muted);word-break:keep-all}
+.wst-grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:720px){.wst-grid{grid-template-columns:1fr 1fr}}
+.wst-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 15px;box-shadow:var(--sh1)}
+.wst-sec-t{margin:0 0 6px;font-size:15px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.4;word-break:keep-all}
+.wst-sec-t .wst-tag{display:inline;margin-right:6px;color:#155141;font-size:11.6px;font-weight:800;letter-spacing:-.01em;vertical-align:1px}
+.wst-when{margin:0 0 8px;font-size:13px;font-weight:750;color:#155141;line-height:1.45;word-break:keep-all}
+.wst-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:5px}
+.wst-list li{position:relative;padding-left:11px;font-size:12.6px;line-height:1.56;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.wst-list li::before{content:"";position:absolute;left:1px;top:7.5px;width:4px;height:4px;border-radius:50%;background:#8fa89b}
+.wst-list li b,.wst-steps li b,.wst-contact b{font-weight:750;color:var(--ink)}
+.wst-note{margin:9px 0 0;padding-top:8px;border-top:1px dashed var(--line);font-size:11.8px;line-height:1.52;color:var(--muted);word-break:keep-all}
+.wst-steps{margin:2px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;counter-reset:ws}
+.wst-steps li{counter-increment:ws;position:relative;padding-left:24px;font-size:12.6px;line-height:1.56;color:var(--ink2);word-break:keep-all;overflow-wrap:anywhere}
+.wst-steps li::before{content:counter(ws);position:absolute;left:0;top:1px;width:17px;height:17px;border-radius:50%;background:#e8f2ec;color:#155141;font-size:10.6px;font-weight:800;display:flex;align-items:center;justify-content:center;line-height:1}
+.wst-links{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.wst-link{display:inline-flex;align-items:center;gap:4px;padding:8px 11px;border-radius:10px;border:1px solid #c6ded2;background:#f4faf6;color:#155141;font-size:12.2px;font-weight:750;text-decoration:none;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
+.wst-link.ext::after{content:"↗";font-weight:700}
+.wst-link:active{transform:translateY(1px)}
+.wst-contact{display:flex;flex-direction:column;gap:5px;margin:0;padding:0;list-style:none}
+.wst-contact li{font-size:12.5px;color:var(--ink2);line-height:1.5;word-break:keep-all;overflow-wrap:anywhere}
+.wst-contact a{color:#155141;font-weight:750;text-decoration:underline;text-underline-offset:2px}
+.wst-src{font-size:11.6px;line-height:1.55;color:var(--muted);word-break:keep-all;padding:2px 2px 0}
+.wst-src p{margin:0 0 5px}
+.wst-src b{color:var(--ink2);font-weight:750}
+.wst-src a{color:#155141;font-weight:650;text-decoration:underline;text-underline-offset:2px}
+.wst-src .wst-sports{display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:7px 11px;border-radius:10px;background:#fff;border:1px solid var(--line);color:var(--ink2);text-decoration:none;font-weight:750;font-size:12.2px}
+@media(prefers-reduced-motion:reduce){.wst-link:active{transform:none}}
+
+/* ── 🎨 F안(보령): 텍스트 미니멀 3×3 알약(아이콘 없음) ────────── */
+@media(max-width:560px){
+  .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+  .tabs .tab{min-height:46px;padding:9px 4px;justify-content:center;gap:4px;border-radius:999px;font-size:12.8px;font-weight:700;letter-spacing:-.03em;border-color:#dfe5de;background:#fff}
+  .tabs .tab .num{font-size:10.4px;color:var(--muted);background:transparent;padding:0}
+  .tabs .tab[aria-selected="true"]{background:var(--green);border-color:var(--green);color:#fff;box-shadow:0 5px 14px rgba(31,107,82,.22)}
+  .tabs .tab[aria-selected="true"] .num{color:rgba(255,255,255,.9)}
+  .tabs .tab.tab-hot{background:#fff4ea;border-color:#f4b98c;color:#a63d0d}
+  .tabs .tab.tab-hot[aria-selected="true"]{background:#c02a0b;border-color:#c02a0b;color:#fff}
+}
+@media(min-width:561px){
+  .tabs{gap:8px;margin-top:10px}
+  .tabs .tab{padding:9px 15px;min-height:38px;font-size:13.2px;font-weight:700;letter-spacing:-.02em}
+  .tabs .tab .num{font-size:11px;padding:0 4px}
+}
+
 </style>
 </body>
 </html>
